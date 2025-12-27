@@ -8,7 +8,7 @@ recognition.lang = "hi-IN"
 output.innerHTML = " "
 recognition.onresult = (event)=>{
     const text = event.results[0][0].transcript
-    if (text == "कृष का गाना सुनेगा") {
+    if (text == "खुल जा सिम सिम") {
         console.log('donee .. ');
         setTimeout(() => {
             maindiv.classList.remove('hide')
@@ -16,9 +16,14 @@ recognition.onresult = (event)=>{
         }, 1500);
         output.innerHTML = "correct , you entered";
         output.style.color = "green"
-    }
-        output.innerHTML = "incorrect , please try again!";
-        output.style.color = "red"
+    }else {
+    output.innerHTML = "incorrect , please try again!";
+    output.style.color = "red";
+    setTimeout(() => {
+      output.innerHTML = " ";
+    }, 1500);
+  }
+    
 }
 btn.addEventListener('click',()=>{
     console.log("hello world");
